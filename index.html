@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIMS — Artificial Intelligence Melissa System</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1657005428820022');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1657005428820022&ev=PageView&noscript=1"
+  /></noscript>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17987925713"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-17987925713');
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── ЦВЕТОВЫЕ ПЕРЕМЕННЫЕ ── */
+    :root {
+      --white:       #ffffff;
+      --off-white:   #f7f5f0;
+      --light:       #eeeae1;
+      --mid:         #ddd8cd;
+      --ink:         #1c1a16;
+      --ink-dim:     rgba(28,26,22,0.55);
+      --ink-faint:   rgba(28,26,22,0.30);
+      --emerald:     #1a6b4a;
+      --emerald-lt:  #228a5e;
+      --emerald-dk:  #134f38;
+      --emerald-bg:  rgba(26,107,74,0.07);
+      --emerald-bdr: rgba(26,107,74,0.28);
+      --amber:       #b87333;
+      --red:         #c0392b;
+      --border:      rgba(28,26,22,0.10);
+      --nav-bg:      rgba(247,245,240,0.97);
+
+      --display: 'Playfair Display', serif;
+      --body:    'Outfit', sans-serif;
+      --mono:    'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      background: var(--off-white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 60px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: block; width: 100px; text-decoration: none; }
+    .nav-logo img { width: 100%; display: block; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--body); font-size: 0.82rem; font-weight: 500;
+      color: var(--ink-dim); text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--emerald); }
+    .nav-cta {
+      font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 9px 20px; background: var(--emerald); color: #fff;
+      text-decoration: none; transition: background .2s;
+      border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--emerald-lt); }
+
+    /* ── HERO — центральный, полноэкранный ── */
+    .hero {
+      min-height: 100vh;
+      padding-top: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    /* Декоративные круги на фоне */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,107,74,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px; left: -150px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,115,51,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 820px;
+      padding: 60px 5%;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--emerald); padding: 6px 14px;
+      border: 1px solid var(--emerald-bdr);
+      background: var(--emerald-bg);
+      border-radius: 100px;
+      margin-bottom: 32px;
+    }
+    .hero-badge::before {
+      content: ''; width: 6px; height: 6px;
+      background: var(--emerald); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.35; }
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--emerald);
+      position: relative;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--ink-dim);
+      line-height: 1.8;
+      max-width: 540px;
+      margin: 0 auto 40px;
+    }
+    .hero-sub strong { color: var(--ink); }
+    .hero-buttons {
+      display: flex; gap: 14px; justify-content: center; align-items: center;
+      flex-wrap: wrap; margin-bottom: 60px;
+    }
+    .btn-primary {
+      display: inline-block; text-decoration: none;
+      font-family: var(--mono); font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 15px 36px; background: var(--emerald); color: #fff;
+      border-radius: 2px; transition: all .25s;
+    }
+    .btn-primary:hover { background: var(--emerald-lt); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-block; text-decoration: none;
+      font-family: var(--mono); font-size: 0.75rem;
+      letter-spacing: 0.05em; color: var(--ink-dim);
+      padding: 15px 28px; border: 1px solid var(--border);
+      border-radius: 2px; transition: all .2s;
+    }
+    .btn-outline:hover { border-color: var(--emerald-bdr); color: var(--emerald); }
+
+    /* 3 метрики под кнопками */
+    .hero-stats {
+      display: flex; justify-content: center; gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--off-white);
+    }
+    .h-stat {
+      flex: 1; padding: 18px 28px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .h-stat:last-child { border-right: none; }
+    .h-stat-val {
+      display: block;
+      font-family: var(--display); font-size: 1.7rem;
+      color: var(--emerald); line-height: 1;
+    }
+    .h-stat-lbl {
+      display: block; margin-top: 5px;
+      font-family: var(--mono); font-size: 0.62rem;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    /* ── ТИКЕР — горизонтальная бегущая строка ── */
+    .ticker-wrap {
+      background: var(--emerald);
+      overflow: hidden;
+      padding: 11px 0;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex; gap: 0;
+      animation: ticker 30s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      padding: 0 32px;
+    }
+    .ticker-item span { color: rgba(255,255,255,0.4); }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── ФОРМА ЗАЯВКИ — широкий баннер ── */
+    #request-form { scroll-margin-top: 80px; }
+    .apply-section {
+      background: var(--off-white);
+      padding: 80px 5%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .apply-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 5vw, 80px);
+      align-items: center;
+    }
+    .apply-left {}
+    .apply-kicker {
+      font-family: var(--mono); font-size: 0.65rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--emerald); margin-bottom: 16px;
+    }
+    .apply-left h2 {
+      font-family: var(--display); font-size: clamp(1.8rem, 2.8vw, 2.8rem);
+      font-weight: 700; line-height: 1.2; margin-bottom: 20px;
+    }
+    .apply-left h2 em { font-style: italic; color: var(--emerald); }
+    .apply-left p {
+      font-size: 0.97rem; color: var(--ink-dim); line-height: 1.8;
+      max-width: 38ch; margin-bottom: 28px;
+    }
+    .apply-trust {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .apply-trust-item {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 0.68rem;
+      letter-spacing: 0.05em; color: var(--ink-dim);
+    }
+    .apply-trust-item::before {
+      content: '✓'; color: var(--emerald); font-size: 0.8rem; font-weight: 700;
+    }
+    /* Карточка формы */
+    .apply-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.25rem 2rem;
+      box-shadow: 0 20px 60px rgba(28,26,22,0.07);
+    }
+    .apply-card-title {
+      font-family: var(--display); font-size: 1.2rem;
+      font-weight: 700; margin-bottom: 1.5rem; color: var(--ink);
+    }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block; font-family: var(--mono); font-size: 0.63rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink-faint); margin-bottom: 0.45rem;
+    }
+    .form-group input[type="text"],
+    .form-group input[type="email"] {
+      width: 100%; padding: 0.8rem 1rem;
+      font-family: var(--body); font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--off-white);
+      color: var(--ink);
+      border-radius: 4px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--emerald-bdr);
+      box-shadow: 0 0 0 3px rgba(26,107,74,0.1);
+      background: var(--white);
+    }
+    .phone-field-wrap {
+      display: flex; align-items: stretch; width: 100%;
+      border: 1px solid var(--border); background: var(--off-white);
+      border-radius: 4px; overflow: hidden;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .phone-field-wrap:focus-within {
+      border-color: var(--emerald-bdr);
+      box-shadow: 0 0 0 3px rgba(26,107,74,0.1);
+      background: var(--white);
+    }
+    .phone-prefix {
+      flex-shrink: 0; display: flex; align-items: center;
+      padding: 0.8rem 0.7rem 0.8rem 1rem;
+      font-family: var(--mono); font-size: 0.85rem; font-weight: 500;
+      color: var(--ink-dim); border-right: 1px solid var(--border);
+      background: var(--light);
+    }
+    .form-group .phone-input {
+      flex: 1; min-width: 0; border: none; border-radius: 0;
+      padding: 0.8rem 1rem; color: var(--ink); background: transparent;
+      font-family: var(--body); font-size: 0.95rem;
+    }
+    .form-group .phone-input:focus { outline: none; box-shadow: none; }
+    .form-actions { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 10px; }
+    .submit-btn {
+      width: 100%; padding: 1rem 1.5rem;
+      font-family: var(--mono); font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: var(--emerald); color: #fff; border: none;
+      border-radius: 4px; cursor: pointer; transition: background .2s, transform .15s;
+    }
+    .submit-btn:hover { background: var(--emerald-lt); }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .change-btn {
+      width: 100%; padding: 0.85rem 1.5rem;
+      font-family: var(--mono); font-size: 0.75rem;
+      background: transparent; color: var(--emerald);
+      border: 1px solid var(--emerald-bdr);
+      border-radius: 4px; cursor: pointer; transition: background .2s;
+    }
+    .change-btn:hover { background: var(--emerald-bg); }
+    .application-form input:read-only { background: var(--light); cursor: default; opacity: 0.85; }
+
+    /* ── ЧИСЛА-БАННЕР ── */
+    .numbers-band {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .numbers-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .num-cell {
+      padding: 48px 32px;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .num-cell:last-child { border-right: none; }
+    .num-cell::before {
+      content: attr(data-index);
+      position: absolute; top: 16px; right: 20px;
+      font-family: var(--mono); font-size: 0.58rem;
+      color: var(--ink-faint); letter-spacing: 0.1em;
+    }
+    .num-val {
+      display: block;
+      font-family: var(--display); font-size: 2.6rem;
+      font-weight: 700; color: var(--emerald); line-height: 1;
+      margin-bottom: 10px;
+    }
+    .num-desc {
+      font-size: 0.82rem; color: var(--ink-dim); line-height: 1.6;
+    }
+
+    /* ── О СИСТЕМЕ — горизонтальный двухколоночный ── */
+    .about-section {
+      padding: 96px 5%;
+      background: var(--off-white);
+    }
+    .about-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: center;
+    }
+    .section-label {
+      font-family: var(--mono); font-size: 0.63rem; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--emerald); margin-bottom: 18px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-label::after {
+      content: ''; flex: 1 1 auto; height: 1px;
+      background: var(--emerald-bdr); max-width: 40px;
+    }
+    .about-left h2 {
+      font-family: var(--display); font-size: clamp(1.9rem, 2.8vw, 2.9rem);
+      font-weight: 700; line-height: 1.2; margin-bottom: 24px;
+    }
+    .about-left h2 em { font-style: italic; color: var(--emerald); }
+    .about-text p {
+      font-size: 0.95rem; color: var(--ink-dim); line-height: 1.85;
+      margin-bottom: 16px;
+    }
+    .about-text strong { color: var(--ink); }
+    .about-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 28px; }
+    .tag {
+      font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.07em;
+      text-transform: uppercase; padding: 5px 12px;
+      border: 1px solid var(--emerald-bdr); color: var(--emerald);
+      border-radius: 100px; background: var(--emerald-bg);
+    }
+    /* Правая часть — карточки-факты */
+    .about-right {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .fact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px 20px;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .fact-card:hover { box-shadow: 0 8px 32px rgba(26,107,74,0.1); transform: translateY(-2px); }
+    .fact-card:first-child {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--emerald); color: #fff; border-color: transparent;
+    }
+    .fact-card:first-child .fact-val { color: #fff; }
+    .fact-card:first-child .fact-desc { color: rgba(255,255,255,0.75); }
+    .fact-val {
+      font-family: var(--display); font-size: 2.2rem;
+      font-weight: 700; color: var(--emerald); line-height: 1; display: block;
+    }
+    .fact-desc {
+      font-family: var(--mono); font-size: 0.65rem;
+      letter-spacing: 0.05em; color: var(--ink-dim);
+      margin-top: 8px; display: block; line-height: 1.5;
+    }
+
+    /* ── КАК ЭТО РАБОТАЕТ — горизонтальный timeline ── */
+    .how-section {
+      padding: 96px 5%;
+      background: var(--white);
+      overflow: hidden;
+    }
+    .how-inner { max-width: 1100px; margin: 0 auto; }
+    .how-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 56px; gap: 32px;
+    }
+    .how-header h2 {
+      font-family: var(--display); font-size: clamp(1.9rem, 2.8vw, 2.9rem);
+      font-weight: 700; line-height: 1.2;
+    }
+    .how-header h2 em { font-style: italic; color: var(--emerald); }
+    .how-header p { font-size: 0.9rem; color: var(--ink-dim); max-width: 28ch; text-align: right; }
+
+    /* Горизонтальный timeline */
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+    }
+    /* Горизонтальная линия через все шаги */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 28px; left: 28px; right: 28px;
+      height: 1px;
+      background: var(--mid);
+      z-index: 0;
+    }
+    .tl-step {
+      position: relative; z-index: 1;
+      padding: 0 12px; text-align: center;
+    }
+    .tl-dot {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--mid);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 700;
+      color: var(--ink-dim);
+      transition: all .3s;
+    }
+    .tl-step:hover .tl-dot {
+      border-color: var(--emerald);
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 0 0 6px rgba(26,107,74,0.12);
+    }
+    .tl-step:hover .tl-title { color: var(--emerald); }
+    .tl-emoji { font-size: 1.3rem; }
+    .tl-title {
+      font-family: var(--body); font-size: 0.9rem; font-weight: 600;
+      color: var(--ink); margin-bottom: 8px; line-height: 1.3;
+      transition: color .3s;
+    }
+    .tl-desc {
+      font-size: 0.78rem; color: var(--ink-dim); line-height: 1.7;
+    }
+    .how-cta { text-align: center; margin-top: 52px; }
+
+    /* ── РЕЗУЛЬТАТЫ ── */
+    .results-section {
+      padding: 96px 5%;
+      background: var(--off-white);
+    }
+    .results-inner { max-width: 1100px; margin: 0 auto; }
+    .results-top {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: start; margin-bottom: 56px;
+    }
+    .results-top h2 {
+      font-family: var(--display); font-size: clamp(1.9rem, 2.8vw, 2.9rem);
+      font-weight: 700; line-height: 1.2;
+    }
+    .results-top h2 em { font-style: italic; color: var(--emerald); }
+    .results-top p { font-size: 0.95rem; color: var(--ink-dim); line-height: 1.8; margin-top: 16px; }
+
+    /* Карточки-недели */
+    .weeks-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      margin-bottom: 20px;
+    }
+    .week-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px 18px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow .2s;
+    }
+    .week-card:hover { box-shadow: 0 8px 32px rgba(28,26,22,0.08); }
+    .week-card.active { border-color: var(--emerald-bdr); }
+    .week-card.active::after {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--emerald-dk), var(--emerald-lt));
+    }
+    .wk-label {
+      font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--ink-faint); display: block; margin-bottom: 10px;
+    }
+    .wk-balance {
+      font-family: var(--display); font-size: 1.5rem; font-weight: 700;
+      color: var(--ink); display: block; line-height: 1; margin-bottom: 6px;
+    }
+    .wk-growth {
+      font-family: var(--mono); font-size: 0.72rem;
+      color: var(--emerald); display: block;
+    }
+    .wk-init {
+      font-family: var(--mono); font-size: 0.72rem;
+      color: var(--ink-faint); display: block;
+    }
+    .results-total-bar {
+      background: var(--emerald);
+      border-radius: 6px;
+      padding: 22px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .rtb-label {
+      font-family: var(--mono); font-size: 0.68rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+    .rtb-val {
+      font-family: var(--display); font-size: 2rem;
+      font-weight: 700; color: #fff;
+    }
+    .results-cta { margin-top: 36px; }
+
+    /* ── ВИДЕО ── */
+    .video-section {
+      padding: 96px 5%;
+      background: var(--white);
+    }
+    .video-inner { max-width: 1100px; margin: 0 auto; }
+    .video-header {
+      text-align: center; margin-bottom: 48px;
+    }
+    .video-header h2 {
+      font-family: var(--display); font-size: clamp(1.9rem, 2.8vw, 2.9rem);
+      font-weight: 700; line-height: 1.2; margin-bottom: 16px;
+    }
+    .video-header h2 em { font-style: italic; color: var(--emerald); }
+    .video-header p { font-size: 0.95rem; color: var(--ink-dim); line-height: 1.8; max-width: 52ch; margin: 0 auto; }
+    .video-wrap {
+      position: relative; background: #000;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 860px; margin: 0 auto;
+      box-shadow: 0 32px 80px rgba(28,26,22,0.12);
+    }
+    .video-wrap video { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; cursor: pointer; }
+    .video-overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: rgba(10,10,8,0.55); cursor: pointer;
+      transition: opacity .3s; z-index: 2;
+    }
+    .video-overlay.hidden { opacity: 0; pointer-events: none; }
+    .vid-play-btn {
+      width: 72px; height: 72px;
+      background: var(--emerald); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s; margin-bottom: 12px;
+    }
+    .vid-play-btn::after {
+      content: ''; border-style: solid;
+      border-width: 11px 0 11px 20px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 4px;
+    }
+    .video-overlay:hover .vid-play-btn { transform: scale(1.1); background: var(--emerald-lt); }
+    .vid-overlay-text {
+      font-family: var(--mono); font-size: 0.7rem;
+      color: rgba(255,255,255,0.7); letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .vid-controls {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+      padding: 10px 16px 14px;
+      background: linear-gradient(to top, rgba(0,0,0,0.82), transparent);
+      display: flex; flex-direction: column; gap: 8px;
+      opacity: 0; transition: opacity .25s;
+    }
+    .video-wrap:hover .vid-controls, .video-wrap.paused .vid-controls { opacity: 1; }
+    .vid-progress { width: 100%; height: 2px; background: rgba(255,255,255,0.2); cursor: pointer; position: relative; transition: height .15s; }
+    .vid-progress:hover { height: 4px; }
+    .vid-progress-fill { height: 100%; background: var(--emerald-lt); pointer-events: none; }
+    .vid-row { display: flex; align-items: center; gap: 12px; }
+    .vid-btn { background: none; border: none; cursor: pointer; padding: 0; color: rgba(255,255,255,0.7); display: flex; align-items: center; transition: color .15s; }
+    .vid-btn:hover { color: #fff; }
+    .vid-time { font-family: var(--mono); color: rgba(255,255,255,0.5); font-size: 0.7rem; margin-right: auto; }
+    .vid-vol-wrap { display: flex; align-items: center; gap: 6px; }
+    .vid-vol-slider { -webkit-appearance:none; appearance:none; width:60px; height:2px; background:rgba(255,255,255,0.25); outline:none; cursor:pointer; }
+    .vid-vol-slider::-webkit-slider-thumb { -webkit-appearance:none; width:10px; height:10px; border-radius: 50%; background: var(--emerald-lt); cursor:pointer; }
+    .video-cta { text-align: center; margin-top: 36px; }
+
+    /* ── ОТЗЫВЫ ── */
+    .testimonials-section {
+      padding: 96px 5%;
+      background: var(--off-white);
+    }
+    .testi-inner { max-width: 1100px; margin: 0 auto; }
+    .testi-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 48px; gap: 32px;
+    }
+    .testi-header h2 {
+      font-family: var(--display); font-size: clamp(1.9rem, 2.8vw, 2.9rem);
+      font-weight: 700; line-height: 1.2;
+    }
+    .testi-header h2 em { font-style: italic; color: var(--emerald); }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .testi-card:hover { box-shadow: 0 12px 40px rgba(28,26,22,0.09); transform: translateY(-3px); }
+    .testi-vid-wrap { position: relative; background: #000; overflow: hidden; cursor: pointer; }
+    .testi-vid-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tv-overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: rgba(10,10,8,0.5); transition: opacity .3s; z-index: 2;
+    }
+    .tv-overlay.hidden { opacity: 0; pointer-events: none; }
+    .tv-play-btn {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--emerald);
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s; margin-bottom: 8px;
+    }
+    .tv-play-btn::after {
+      content: ''; border-style: solid;
+      border-width: 8px 0 8px 14px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 3px;
+    }
+    .tv-overlay:hover .tv-play-btn { transform: scale(1.1); background: var(--emerald-lt); }
+    .tv-label {
+      position: absolute; top: 10px; left: 10px;
+      font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+      background: rgba(10,10,8,0.7); color: rgba(255,255,255,0.85); padding: 3px 9px;
+      border-radius: 100px; z-index: 3;
+    }
+    .tv-controls {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+      padding: 6px 10px 8px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      display: flex; flex-direction: column; gap: 5px; opacity: 0; transition: opacity .25s;
+    }
+    .testi-vid-wrap:hover .tv-controls, .testi-vid-wrap.paused .tv-controls { opacity: 1; }
+    .tv-progress { width: 100%; height: 2px; background: rgba(255,255,255,0.2); cursor: pointer; }
+    .tv-progress-fill { height: 100%; background: var(--emerald-lt); }
+    .tv-row { display: flex; align-items: center; gap: 8px; }
+    .tv-btn { background: none; border: none; cursor: pointer; padding: 0; color: rgba(255,255,255,0.7); display: flex; align-items: center; transition: color .15s; }
+    .tv-btn:hover { color: #fff; }
+    .tv-time { font-family: var(--mono); color: rgba(255,255,255,0.5); font-size: 0.63rem; margin-left: auto; }
+    .tv-vol-wrap { display: flex; align-items: center; gap: 5px; }
+    .tv-vol-slider { -webkit-appearance:none; appearance:none; width:46px; height:2px; background:rgba(255,255,255,0.25); outline:none; cursor:pointer; }
+    .tv-vol-slider::-webkit-slider-thumb { -webkit-appearance:none; width:8px; height:8px; border-radius:50%; background: var(--emerald-lt); cursor:pointer; }
+    .testi-body { padding: 22px; }
+    .testi-stars { color: #d4a017; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 10px; }
+    .testi-quote { font-size: 0.88rem; color: var(--ink-dim); line-height: 1.75; margin-bottom: 16px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+      background: var(--emerald-bg); border: 1px solid var(--emerald-bdr);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 0.65rem; color: var(--emerald); font-weight: 700;
+    }
+    .testi-name { font-weight: 600; font-size: 0.85rem; color: var(--ink); }
+    .testi-loc { font-family: var(--mono); font-size: 0.62rem; color: var(--ink-faint); margin-top: 2px; }
+
+    /* ── СЧЁТЧИКИ ── */
+    .counters-section {
+      background: var(--emerald);
+      padding: 64px 5%;
+    }
+    .counters-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .cnt-cell {
+      padding: 0 40px;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      text-align: center;
+    }
+    .cnt-cell:last-child { border-right: none; }
+    .cnt-val {
+      font-family: var(--display); font-size: 3.5rem;
+      font-weight: 700; color: #fff; line-height: 1; display: block; margin-bottom: 8px;
+    }
+    .cnt-label {
+      font-family: var(--mono); font-size: 0.65rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+    }
+    .cnt-bar { width: 60px; height: 2px; background: rgba(255,255,255,0.2); margin: 12px auto 0; position: relative; }
+    .cnt-bar-fill { position: absolute; left: 0; top: 0; height: 100%; background: rgba(255,255,255,0.7); }
+
+    /* ── ФИНАЛЬНЫЙ CTA ── */
+    .final-cta {
+      padding: 112px 5%;
+      background: var(--white);
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(26,107,74,0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(184,115,51,0.03) 0%, transparent 50%);
+    }
+    .final-cta-inner { max-width: 660px; margin: 0 auto; position: relative; z-index: 1; }
+    .cta-urgency {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 0.65rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--red); padding: 6px 14px;
+      border: 1px solid rgba(192,57,43,0.25);
+      border-radius: 100px; background: rgba(192,57,43,0.04);
+      margin-bottom: 28px;
+    }
+    .cta-urgency::before {
+      content: ''; width: 6px; height: 6px;
+      background: var(--red); border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+    .final-cta h2 {
+      font-family: var(--display); font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 700; line-height: 1.15; margin-bottom: 18px;
+    }
+    .final-cta h2 em { font-style: italic; color: var(--emerald); }
+    .final-cta p { font-size: 1rem; color: var(--ink-dim); line-height: 1.8; max-width: 46ch; margin: 0 auto 40px; }
+    .btn-cta-big {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: var(--mono); font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 18px 48px; background: var(--emerald); color: #fff;
+      text-decoration: none; border-radius: 4px; transition: all .25s;
+    }
+    .btn-cta-big:hover { background: var(--emerald-lt); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(26,107,74,0.25); }
+    .btn-cta-big svg { transition: transform .2s; }
+    .btn-cta-big:hover svg { transform: translateX(4px); }
+    .cta-note { font-family: var(--mono); font-size: 0.63rem; color: var(--ink-faint); letter-spacing: 0.06em; margin-top: 16px; }
+    .cta-perks {
+      display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+      margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--border);
+    }
+    .perk {
+      display: flex; align-items: center; gap: 7px;
+      font-family: var(--mono); font-size: 0.66rem;
+      color: var(--ink-dim); letter-spacing: 0.04em;
+    }
+    .perk::before { content: '✓'; color: var(--emerald); font-weight: 700; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--off-white);
+      border-top: 1px solid var(--border);
+      padding: 36px 5%;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 20px;
+    }
+    .footer-logo { display: block; width: 90px; }
+    .footer-logo img { width: 100%; display: block; opacity: 0.75; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a {
+      font-family: var(--mono); font-size: 0.63rem;
+      color: var(--ink-faint); text-decoration: none; letter-spacing: 0.05em;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--emerald); }
+    .footer-bottom {
+      max-width: 1100px; margin: 20px auto 0; padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-family: var(--mono); font-size: 0.58rem; color: var(--ink-faint); letter-spacing: 0.04em;
+    }
+
+    /* ── МОДАЛЬНОЕ ОКНО ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(10,10,8,0.6);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem; opacity: 0; visibility: hidden;
+      transition: opacity .3s, visibility .3s;
+    }
+    .modal-overlay.is-open { opacity: 1; visibility: visible; }
+    .modal {
+      background: var(--white); border: 1px solid var(--border);
+      padding: 2.25rem; max-width: 400px; width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.2);
+    }
+    .modal-title {
+      font-family: var(--display); font-size: 1.55rem;
+      font-weight: 700; margin-bottom: 0.75rem; color: var(--ink);
+    }
+    .modal-text { font-size: 0.95rem; color: var(--ink-dim); line-height: 1.6; margin-bottom: 1.5rem; }
+    .modal-close-btn {
+      width: 100%; padding: 0.9rem 1.5rem;
+      font-family: var(--mono); font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      background: var(--emerald); color: #fff; border: none;
+      border-radius: 4px; cursor: pointer; transition: background .2s;
+    }
+    .modal-close-btn:hover { background: var(--emerald-lt); }
+
+    /* ── АНИМАЦИИ ── */
+    .fade-up, .fade-left, .fade-right { opacity: 0; will-change: opacity, transform; }
+    .fade-up    { transform: translateY(24px); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+    .fade-left  { transform: translateX(-24px); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+    .fade-right { transform: translateX(24px); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+    .fade-up.on, .fade-left.on, .fade-right.on { opacity: 1; transform: translate(0,0); }
+
+    .hero-content > * { opacity: 0; transform: translateY(18px); animation: heroIn .75s cubic-bezier(.22,1,.36,1) forwards; }
+    .hero-content > *:nth-child(1) { animation-delay: .05s; }
+    .hero-content > *:nth-child(2) { animation-delay: .18s; }
+    .hero-content > *:nth-child(3) { animation-delay: .30s; }
+    .hero-content > *:nth-child(4) { animation-delay: .42s; }
+    .hero-content > *:nth-child(5) { animation-delay: .54s; }
+    @keyframes heroIn { to { opacity: 1; transform: translateY(0); } }
+
+    .tl-step:nth-child(1){transition-delay:.04s} .tl-step:nth-child(2){transition-delay:.10s}
+    .tl-step:nth-child(3){transition-delay:.16s} .tl-step:nth-child(4){transition-delay:.22s}
+    .tl-step:nth-child(5){transition-delay:.28s}
+    .testi-card:nth-child(1){transition-delay:.04s} .testi-card:nth-child(2){transition-delay:.14s}
+    .testi-card:nth-child(3){transition-delay:.24s}
+    .cnt-cell:nth-child(1){transition-delay:.04s} .cnt-cell:nth-child(2){transition-delay:.14s}
+    .cnt-cell:nth-child(3){transition-delay:.24s}
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .timeline { grid-template-columns: 1fr; gap: 32px; }
+      .timeline::before { display: none; }
+      .tl-dot { margin: 0 auto 14px; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .apply-inner { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; }
+      .numbers-inner { grid-template-columns: repeat(2, 1fr); }
+      .num-cell:nth-child(2) { border-right: none; }
+      .results-top { grid-template-columns: 1fr; gap: 24px; }
+      .weeks-grid { grid-template-columns: repeat(2, 1fr); }
+      .counters-inner { grid-template-columns: 1fr; gap: 32px; }
+      .cnt-cell { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 32px; }
+      .cnt-cell:last-child { border-bottom: none; }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hero-stats { flex-direction: column; }
+      .h-stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .h-stat:last-child { border-bottom: none; }
+      .how-header { flex-direction: column; }
+      .how-header p { text-align: left; max-width: 100%; }
+      .testi-header { flex-direction: column; }
+      .numbers-inner { grid-template-columns: 1fr; }
+      .num-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .cta-perks { gap: 16px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#">
+    <img src="logo.png" alt="AIMS Logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+  </ul>
+  <a class="nav-cta" href="#request-form">Leave a Request</a>
+</nav>
+
+<!-- ── HERO — центрированный, минималистичный ── -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">AI-Powered Trading · Est. 2022</div>
+    <h1>Become<br>Financially Free<br>in <em>30 Days</em><br>with AI Melissa</h1>
+    <p class="hero-sub">
+      Earn from <strong>$500 per day</strong> using an advanced AI-powered trading system.
+      Over 1,000 Canadians are already generating consistent income — no experience needed.
+    </p>
+    <div class="hero-buttons">
+      <a class="btn-primary" href="#request-form">Submit a Free Request</a>
+      <a class="btn-outline" href="#how">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat">
+        <span class="h-stat-val">1,000+</span>
+        <span class="h-stat-lbl">Canadians Participating</span>
+      </div>
+      <div class="h-stat">
+        <span class="h-stat-val">$500</span>
+        <span class="h-stat-lbl">Average Daily Earnings</span>
+      </div>
+      <div class="h-stat">
+        <span class="h-stat-val">OSC</span>
+        <span class="h-stat-lbl">Registered Advisor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ТИКЕР ── -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">AIMS · AI-Powered <span>·</span></span>
+    <span class="ticker-item">1,000+ Trades per minute <span>·</span></span>
+    <span class="ticker-item">$44M Generated in 2025 <span>·</span></span>
+    <span class="ticker-item">OSC Registered &amp; Regulated <span>·</span></span>
+    <span class="ticker-item">Forbes Top Trader 2023 <span>·</span></span>
+    <span class="ticker-item">$3M R&amp;D Investment <span>·</span></span>
+    <span class="ticker-item">24/7 Global Market Analysis <span>·</span></span>
+    <!-- Дублируем для плавного зацикливания -->
+    <span class="ticker-item">AIMS · AI-Powered <span>·</span></span>
+    <span class="ticker-item">1,000+ Trades per minute <span>·</span></span>
+    <span class="ticker-item">$44M Generated in 2025 <span>·</span></span>
+    <span class="ticker-item">OSC Registered &amp; Regulated <span>·</span></span>
+    <span class="ticker-item">Forbes Top Trader 2023 <span>·</span></span>
+    <span class="ticker-item">$3M R&amp;D Investment <span>·</span></span>
+    <span class="ticker-item">24/7 Global Market Analysis <span>·</span></span>
+  </div>
+</div>
+
+<!-- ── ФОРМА ЗАЯВКИ ── -->
+<section class="apply-section" id="request-form">
+  <div class="apply-inner">
+    <div class="apply-left fade-left">
+      <p class="apply-kicker">Apply Now</p>
+      <h2>Leave your <em>contact details</em></h2>
+      <p>Name, email, and phone — a personal manager will reach out within 24 hours. No spam, no obligation.</p>
+      <div class="apply-trust">
+        <div class="apply-trust-item">Free to Apply — Zero Obligations</div>
+        <div class="apply-trust-item">Personal Manager Assigned Within 24h</div>
+        <div class="apply-trust-item">OSC Registered &amp; Regulated Platform</div>
+        <div class="apply-trust-item">No Prior Experience Required</div>
+      </div>
+    </div>
+    <div class="apply-card fade-right">
+      <p class="apply-card-title">Submit Your Request</p>
+      <form class="application-form" id="applicationForm" autocomplete="on">
+        <div class="form-group">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" required placeholder="Your name" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="your@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="phone" id="phone-label">Phone</label>
+          <div class="phone-field-wrap" role="group" aria-labelledby="phone-label">
+            <span class="phone-prefix" aria-hidden="true">+1</span>
+            <input type="tel" id="phone" name="phone" required class="phone-input" maxlength="14" inputmode="numeric" autocomplete="tel-national" placeholder="(555) 123-4567" data-phone-mask="ca">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="submit-btn" id="submitBtn">Submit</button>
+          <button type="button" class="change-btn" id="changeBtn" style="display: none;">Change data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── ЧИСЛА ── -->
+<div class="numbers-band">
+  <div class="numbers-inner">
+    <div class="num-cell fade-up" data-index="01">
+      <span class="num-val">$44M</span>
+      <span class="num-desc">Generated by Melissa and partners in 2025 using the AIMS system</span>
+    </div>
+    <div class="num-cell fade-up" data-index="02">
+      <span class="num-val">1,000+</span>
+      <span class="num-desc">Low-risk trades executed per minute across all global exchanges</span>
+    </div>
+    <div class="num-cell fade-up" data-index="03">
+      <span class="num-val">24/7</span>
+      <span class="num-desc">Real-time global analysis of markets, news and political events</span>
+    </div>
+    <div class="num-cell fade-up" data-index="04">
+      <span class="num-val">$3M</span>
+      <span class="num-desc">Invested in research and development of the AIMS algorithm</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── О СИСТЕМЕ ── -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-left fade-left">
+      <p class="section-label">About AIMS</p>
+      <h2>The <em>Artificial Intelligence</em> Melissa System</h2>
+      <div class="about-text">
+        <p>Melissa Brown was recognized by Forbes as the highest-earning trader of 2023. Together with Mark Eddisson — a lead OpenAI engineer — they invested $3 million developing one of the most advanced AI systems for financial markets.</p>
+        <p>AIMS analyzes the global landscape in real time, including financial markets, economic news, political events, and trading charts across all major global exchanges.</p>
+        <p>Based on this information, AIMS executes over <strong>1,000 low-risk trades per minute</strong>, allowing it to diversify exposure and generate maximum profit. Using this system, Melissa and her partners generated <strong>$44 million in 2025</strong>.</p>
+      </div>
+      <div class="about-tags">
+        <span class="tag">OSC Registered</span>
+        <span class="tag">AI-Powered</span>
+        <span class="tag">Low Risk</span>
+        <span class="tag">24/7 Active</span>
+        <span class="tag">1,000+ Trades/min</span>
+      </div>
+    </div>
+    <div class="about-right fade-right">
+      <div class="fact-card">
+        <div>
+          <span class="fact-val">$44M</span>
+          <span class="fact-desc">Total generated in 2025</span>
+        </div>
+        <div style="text-align:right;">
+          <span style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.7)">Melissa Brown &amp; partners</span>
+        </div>
+      </div>
+      <div class="fact-card">
+        <span class="fact-val">$3M</span>
+        <span class="fact-desc">R&amp;D investment in the algorithm</span>
+      </div>
+      <div class="fact-card">
+        <span class="fact-val">1,000+</span>
+        <span class="fact-desc">Trades executed per minute</span>
+      </div>
+      <div class="fact-card">
+        <span class="fact-val">#1</span>
+        <span class="fact-desc">Forbes Top Trader 2023</span>
+      </div>
+      <div class="fact-card" style="grid-column: 1 / -1; display:flex; align-items:center; justify-content:space-between; background:var(--off-white);">
+        <span class="fact-desc" style="margin:0;">OSC Registered &amp; Regulated Platform</span>
+        <span style="font-family:var(--mono);font-size:0.7rem;color:var(--emerald);font-weight:600;">VERIFIED ✓</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── КАК ЭТО РАБОТАЕТ ── -->
+<section class="how-section" id="how">
+  <div class="how-inner">
+    <div class="how-header">
+      <div class="fade-left">
+        <p class="section-label">How It Works</p>
+        <h2>Five Steps to Your <em>First Profit</em></h2>
+      </div>
+      <p class="fade-right">From zero to generating daily income — the complete path in 5 simple steps.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-step fade-up">
+        <div class="tl-dot"><span class="tl-emoji">📋</span></div>
+        <div class="tl-title">Submit a Free Request</div>
+        <div class="tl-desc">Fill out a brief form — no documents, no experience required. Takes under 60 seconds.</div>
+      </div>
+      <div class="tl-step fade-up">
+        <div class="tl-dot"><span class="tl-emoji">👤</span></div>
+        <div class="tl-title">Manager Contacts You</div>
+        <div class="tl-desc">A dedicated personal investment manager reaches out within 24 hours to guide your onboarding.</div>
+      </div>
+      <div class="tl-step fade-up">
+        <div class="tl-dot"><span class="tl-emoji">🤖</span></div>
+        <div class="tl-title">Get Access to AIMS Platform</div>
+        <div class="tl-desc">Your manager provides full access to the AIMS trading system and walks you through every feature.</div>
+      </div>
+      <div class="tl-step fade-up">
+        <div class="tl-dot"><span class="tl-emoji">💬</span></div>
+        <div class="tl-title">Review the Activation Plan</div>
+        <div class="tl-desc">Your manager reviews the activation cost with you — depends on your location and individual situation.</div>
+      </div>
+      <div class="tl-step fade-up">
+        <div class="tl-dot"><span class="tl-emoji">📈</span></div>
+        <div class="tl-title">Activate &amp; Watch Profit Grow</div>
+        <div class="tl-desc">Activate the platform and monitor your profit growth. Your manager stays with you every step.</div>
+      </div>
+    </div>
+    <div class="how-cta fade-up">
+      <a class="btn-primary" href="#request-form">Request a Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── РЕЗУЛЬТАТЫ ── -->
+<section class="results-section" id="results">
+  <div class="results-inner">
+    <div class="results-top">
+      <div class="fade-left">
+        <p class="section-label">AIMS in Action</p>
+        <h2>Real Results, <em>Real Numbers</em></h2>
+        <p>Activated AIMS with $500. This is what your balance looks like over 4 weeks of fully automated AI trading — zero manual intervention needed.</p>
+      </div>
+      <div class="fade-right" style="align-self:center;">
+        <a class="btn-primary" href="#request-form">Request a Consultation</a>
+      </div>
+    </div>
+    <div class="weeks-grid fade-up">
+      <div class="week-card">
+        <span class="wk-label">Week 1</span>
+        <span class="wk-balance">$500</span>
+        <span class="wk-init">Activated</span>
+      </div>
+      <div class="week-card active">
+        <span class="wk-label">Week 2</span>
+        <span class="wk-balance">$7,500</span>
+        <span class="wk-growth">+$4,000</span>
+      </div>
+      <div class="week-card active">
+        <span class="wk-label">Week 3</span>
+        <span class="wk-balance">$10,100</span>
+        <span class="wk-growth">+$2,600</span>
+      </div>
+      <div class="week-card active">
+        <span class="wk-label">Week 4</span>
+        <span class="wk-balance">$14,500</span>
+        <span class="wk-growth">+$4,400</span>
+      </div>
+    </div>
+    <div class="results-total-bar fade-up">
+      <span class="rtb-label">Net Profit Available</span>
+      <span class="rtb-val">$14,500</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── ВИДЕО ── -->
+<section class="video-section" id="video">
+  <div class="video-inner">
+    <div class="video-header fade-up">
+      <p class="section-label" style="justify-content:center;">Inside AIMS</p>
+      <h2>Why AIMS Participants Move to a <em>New Financial Level</em></h2>
+      <p>This video has the potential to change your life. Watch how ordinary Canadians use AI to generate consistent daily income — completely automated.</p>
+    </div>
+    <div class="video-wrap paused fade-up" id="videoWrap">
+      <video id="aimsVideo" preload="metadata" playsinline>
+        <source src="https://aims.finance/main-video.mp4" type="video/mp4" />
+      </video>
+      <div class="video-overlay" id="videoOverlay">
+        <div class="vid-play-btn"></div>
+        <span class="vid-overlay-text">Play Video</span>
+      </div>
+      <div class="vid-controls">
+        <div class="vid-progress" id="vidProgress">
+          <div class="vid-progress-fill" id="vidFill" style="width:0%"></div>
+        </div>
+        <div class="vid-row">
+          <button class="vid-btn" id="vidPlayBtn">
+            <svg id="iconPlay" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+            <svg id="iconPause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <span class="vid-time" id="vidTime">0:00 / 0:00</span>
+          <div class="vid-vol-wrap">
+            <button class="vid-btn" id="vidMute">
+              <svg id="iconVol" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <svg id="iconMute" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <input type="range" class="vid-vol-slider" id="vidVol" min="0" max="1" step="0.05" value="1" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="video-cta fade-up">
+      <a class="btn-primary" href="#request-form">Submit a Free Request</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ОТЗЫВЫ ── -->
+<section class="testimonials-section" id="testimonials">
+  <div class="testi-inner">
+    <div class="testi-header">
+      <div class="fade-left">
+        <p class="section-label">Client Stories</p>
+        <h2>Stories From <em>Our Clients</em></h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <!-- Card 1 -->
+      <div class="testi-card fade-up">
+        <div class="testi-vid-wrap paused" data-tv="0">
+          <video preload="metadata" playsinline><source src="user1.mp4?v=1" type="video/mp4" /></video>
+          <div class="tv-overlay"><div class="tv-play-btn"></div></div>
+          <span class="tv-label">Client Story · 01</span>
+          <div class="tv-controls">
+            <div class="tv-progress"><div class="tv-progress-fill" style="width:0%"></div></div>
+            <div class="tv-row">
+              <button class="tv-btn tv-toggle">
+                <svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                <svg class="ic-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              <span class="tv-time">0:00 / 0:00</span>
+              <div class="tv-vol-wrap">
+                <button class="tv-btn tv-mute">
+                  <svg class="ic-vol" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <svg class="ic-mute" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+                <input type="range" class="tv-vol-slider" min="0" max="1" step="0.05" value="1" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-body">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"After my first week I had already made more than my monthly salary. AIMS completely changed everything for my family."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">OJ</div>
+            <div><div class="testi-name">Olivia J.</div><div class="testi-loc">Toronto, Ontario · $12,400 earned</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="testi-card fade-up">
+        <div class="testi-vid-wrap paused" data-tv="1">
+          <video preload="metadata" playsinline><source src="user2.mp4?v=1" type="video/mp4" /></video>
+          <div class="tv-overlay"><div class="tv-play-btn"></div></div>
+          <span class="tv-label">Client Story · 02</span>
+          <div class="tv-controls">
+            <div class="tv-progress"><div class="tv-progress-fill" style="width:0%"></div></div>
+            <div class="tv-row">
+              <button class="tv-btn tv-toggle">
+                <svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                <svg class="ic-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              <span class="tv-time">0:00 / 0:00</span>
+              <div class="tv-vol-wrap">
+                <button class="tv-btn tv-mute">
+                  <svg class="ic-vol" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <svg class="ic-mute" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+                <input type="range" class="tv-vol-slider" min="0" max="1" step="0.05" value="1" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-body">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"I knew nothing about trading. My manager walked me through everything and now I earn $500 a day on autopilot."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">SK</div>
+            <div><div class="testi-name">Sarah K.</div><div class="testi-loc">Vancouver, BC · $9,800 earned</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="testi-card fade-up">
+        <div class="testi-vid-wrap paused" data-tv="2">
+          <video preload="metadata" playsinline><source src="user3.mp4?v=1" type="video/mp4" /></video>
+          <div class="tv-overlay"><div class="tv-play-btn"></div></div>
+          <span class="tv-label">Client Story · 03</span>
+          <div class="tv-controls">
+            <div class="tv-progress"><div class="tv-progress-fill" style="width:0%"></div></div>
+            <div class="tv-row">
+              <button class="tv-btn tv-toggle">
+                <svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                <svg class="ic-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              <span class="tv-time">0:00 / 0:00</span>
+              <div class="tv-vol-wrap">
+                <button class="tv-btn tv-mute">
+                  <svg class="ic-vol" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <svg class="ic-mute" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+                <input type="range" class="tv-vol-slider" min="0" max="1" step="0.05" value="1" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-body">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"After retiring I needed passive income. AIMS gave me financial security — I now earn more than when I was working."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">RP</div>
+            <div><div class="testi-name">Robert P.</div><div class="testi-loc">Calgary, AB · $18,200 earned</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── СЧЁТЧИКИ — зелёная полоса ── -->
+<div class="counters-section" id="stats">
+  <div class="counters-inner">
+    <div class="cnt-cell fade-up">
+      <span class="cnt-val"><span class="counter" data-target="1254">0</span></span>
+      <span class="cnt-label">Program Participants Today</span>
+      <div class="cnt-bar"><div class="cnt-bar-fill" style="width:63%"></div></div>
+    </div>
+    <div class="cnt-cell fade-up">
+      <span class="cnt-val"><span class="counter" data-target="2000">0</span></span>
+      <span class="cnt-label">Available Spots for 2026</span>
+      <div class="cnt-bar"><div class="cnt-bar-fill" style="width:100%"></div></div>
+    </div>
+    <div class="cnt-cell fade-up">
+      <span class="cnt-val"><span class="counter" data-target="746">0</span></span>
+      <span class="cnt-label">Spots Remaining</span>
+      <div class="cnt-bar"><div class="cnt-bar-fill" style="width:37%"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ФИНАЛЬНЫЙ CTA ── -->
+<section class="final-cta" id="cta">
+  <div class="final-cta-inner fade-up">
+    <div class="cta-urgency">Only 746 spots remaining for 2026</div>
+    <h2>Reserve My Spot <em>Now for Free</em></h2>
+    <p>Every day, more people are securing their place. Don't wait until it's too late — reserve your spot today and a personal manager will contact you within 24 hours.</p>
+    <a class="btn-cta-big" href="#request-form">
+      Reserve My Spot — It's Free
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <p class="cta-note">No spam · No obligations · 100% Free to apply</p>
+    <div class="cta-perks">
+      <div class="perk">Free to Apply</div>
+      <div class="perk">No Prior Experience Needed</div>
+      <div class="perk">OSC Registered &amp; Regulated</div>
+      <div class="perk">Personal Manager Assigned</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <a class="footer-logo" href="#">
+      <img src="logo.png" alt="AIMS Logo">
+    </a>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#how">How It Works</a>
+      <a href="#results">Results</a>
+      <a href="#testimonials">Stories</a>
+      <a href="#request-form">Apply</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Risk Disclosure</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 AIMS — Artificial Intelligence Melissa System. All rights reserved.</span>
+    <span>Risk Disclosure: Trading involves risk. Past performance is not indicative of future results.</span>
+  </div>
+</footer>
+
+<!-- ── МОДАЛЬНОЕ ОКНО ── -->
+<div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 class="modal-title" id="modalTitle">Success</h3>
+    <p class="modal-text">Application submitted successfully. Thank you!</p>
+    <button type="button" class="modal-close-btn" id="modalCloseBtn">OK</button>
+  </div>
+</div>
+
+<script>
+  /* ── Анимация появления при скролле ── */
+  const scrollObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('on'); scrollObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up,.fade-left,.fade-right').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 40) el.classList.add('on');
+    else scrollObs.observe(el);
+  });
+
+  /* ── Анимированные счётчики ── */
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const target = +e.target.dataset.target;
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        e.target.textContent = current.toLocaleString();
+        if (current >= target) clearInterval(timer);
+      }, 24);
+      counterObs.unobserve(e.target);
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+</script>
+
+<script>
+  /* ─────────────────────────────────────────
+     Главное видео
+  ───────────────────────────────────────── */
+  (function() {
+    const wrap    = document.getElementById('videoWrap');
+    const video   = document.getElementById('aimsVideo');
+    const overlay = document.getElementById('videoOverlay');
+    const playBtn = document.getElementById('vidPlayBtn');
+    const iconPlay  = document.getElementById('iconPlay');
+    const iconPause = document.getElementById('iconPause');
+    const fill    = document.getElementById('vidFill');
+    const progress = document.getElementById('vidProgress');
+    const timeEl  = document.getElementById('vidTime');
+    const muteBtn = document.getElementById('vidMute');
+    const iconVol  = document.getElementById('iconVol');
+    const iconMute = document.getElementById('iconMute');
+    const volSlider = document.getElementById('vidVol');
+
+    function fmt(s) {
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return m + ':' + (sec < 10 ? '0' : '') + sec;
+    }
+    function updatePlayState(playing) {
+      wrap.classList.toggle('paused', !playing);
+      iconPlay.style.display  = playing ? 'none' : '';
+      iconPause.style.display = playing ? ''     : 'none';
+    }
+    overlay.addEventListener('click', () => {
+      video.play(); overlay.classList.add('hidden'); updatePlayState(true);
+    });
+    playBtn.addEventListener('click', () => {
+      video.paused ? video.play() : video.pause();
+    });
+    video.addEventListener('play',  () => updatePlayState(true));
+    video.addEventListener('pause', () => updatePlayState(false));
+    video.addEventListener('ended', () => { overlay.classList.remove('hidden'); updatePlayState(false); });
+    video.addEventListener('timeupdate', () => {
+      if (!video.duration) return;
+      fill.style.width = (video.currentTime / video.duration * 100) + '%';
+      timeEl.textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration);
+    });
+    video.addEventListener('loadedmetadata', () => {
+      timeEl.textContent = '0:00 / ' + fmt(video.duration);
+    });
+    progress.addEventListener('click', e => {
+      const rect = progress.getBoundingClientRect();
+      video.currentTime = ((e.clientX - rect.left) / rect.width) * video.duration;
+    });
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      iconVol.style.display  = video.muted ? 'none' : '';
+      iconMute.style.display = video.muted ? ''     : 'none';
+    });
+    volSlider.addEventListener('input', () => { video.volume = +volSlider.value; });
+  })();
+
+  /* ─────────────────────────────────────────
+     Видео-отзывы
+  ───────────────────────────────────────── */
+  document.querySelectorAll('.testi-vid-wrap').forEach(wrap => {
+    const video   = wrap.querySelector('video');
+    const overlay = wrap.querySelector('.tv-overlay');
+    const toggle  = wrap.querySelector('.tv-toggle');
+    const icPlay  = wrap.querySelector('.ic-play');
+    const icPause = wrap.querySelector('.ic-pause');
+    const progFill = wrap.querySelector('.tv-progress-fill');
+    const progBar  = wrap.querySelector('.tv-progress');
+    const timeEl   = wrap.querySelector('.tv-time');
+    const muteBtn  = wrap.querySelector('.tv-mute');
+    const icVol    = wrap.querySelector('.ic-vol');
+    const icMute   = wrap.querySelector('.ic-mute');
+    const volSl    = wrap.querySelector('.tv-vol-slider');
+
+    function fmt(s) { const m = Math.floor(s/60), sec = Math.floor(s%60); return m+':'+(sec<10?'0':'')+sec; }
+    function updateState(playing) {
+      wrap.classList.toggle('paused', !playing);
+      icPlay.style.display  = playing ? 'none' : '';
+      icPause.style.display = playing ? ''     : 'none';
+    }
+    overlay.addEventListener('click', () => { video.play(); overlay.classList.add('hidden'); updateState(true); });
+    toggle.addEventListener('click', () => { video.paused ? video.play() : video.pause(); });
+    video.addEventListener('play',  () => updateState(true));
+    video.addEventListener('pause', () => updateState(false));
+    video.addEventListener('ended', () => { overlay.classList.remove('hidden'); updateState(false); });
+    video.addEventListener('timeupdate', () => {
+      if (!video.duration) return;
+      progFill.style.width = (video.currentTime / video.duration * 100) + '%';
+      timeEl.textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration);
+    });
+    video.addEventListener('loadedmetadata', () => { timeEl.textContent = '0:00 / ' + fmt(video.duration); });
+    progBar.addEventListener('click', e => {
+      const r = progBar.getBoundingClientRect();
+      video.currentTime = ((e.clientX - r.left) / r.width) * video.duration;
+    });
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      icVol.style.display  = video.muted ? 'none' : '';
+      icMute.style.display = video.muted ? ''     : 'none';
+    });
+    if (volSl) volSl.addEventListener('input', () => { video.volume = +volSl.value; });
+  });
+</script>
+
+<script>
+  /* ─────────────────────────────────────────
+     Форма — маска телефона + submit + куки
+  ───────────────────────────────────────── */
+  (function() {
+    const API_URL    = 'https://aims.finance/api/register';
+    const COOKIE_NAME = 'aims_app_v1';
+    const COOKIE_DAYS = 180;
+
+    function extractDigits(s) { return (s || '').replace(/\D/g, ''); }
+    function normalizeLocalDigits(d) {
+      if (d.length > 10) {
+        if (d.startsWith('1') && d.length === 11) d = d.slice(1);
+        else d = d.slice(0, 10);
+      }
+      return d;
+    }
+    function formatLocalPart(d) {
+      d = d.slice(0, 10);
+      if (d.length <= 3)  return d.length ? '(' + d : '';
+      if (d.length <= 6)  return '(' + d.slice(0,3) + ') ' + d.slice(3);
+      return '(' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6);
+    }
+    function caretAfterDigitCount(formatted, n) {
+      let count = 0;
+      for (let i = 0; i < formatted.length; i++) {
+        if (/\d/.test(formatted[i])) { count++; if (count === n) return i + 1; }
+      }
+      return formatted.length;
+    }
+    function digitsFromAnyPhoneString(s) {
+      const d = extractDigits(s);
+      return d.startsWith('1') && d.length === 11 ? d.slice(1) : d.slice(0, 10);
+    }
+    function getPhoneDigitsForSubmit(el) {
+      const d = normalizeLocalDigits(extractDigits(el.value));
+      return d.length === 10 ? '1' + d : '';
+    }
+    function splitFullName(full) {
+      const parts = full.trim().split(/\s+/);
+      return { firstName: parts[0] || '', lastName: parts.slice(1).join(' ') || '' };
+    }
+    function initPhoneMask() {
+      const phone = document.getElementById('phone');
+      if (!phone) return;
+      phone.addEventListener('input', function() {
+        const sel = this.selectionStart;
+        const digitBefore = (extractDigits(this.value.slice(0, sel))).length;
+        const digits = normalizeLocalDigits(extractDigits(this.value));
+        const formatted = formatLocalPart(digits);
+        this.value = formatted;
+        const pos = caretAfterDigitCount(formatted, Math.min(digitBefore, digits.length));
+        requestAnimationFrame(() => this.setSelectionRange(pos, pos));
+      });
+      phone.addEventListener('keydown', function(e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const allowed = ['Backspace','Delete','Tab','Enter','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'];
+        if (allowed.includes(e.key)) return;
+        if (e.key.length === 1 && /\d/.test(e.key)) return;
+        if (e.key.length !== 1) return;
+        e.preventDefault();
+      });
+      phone.addEventListener('paste', function(e) {
+        e.preventDefault();
+        const text = (e.clipboardData || window.clipboardData).getData('text') || '';
+        const digits = normalizeLocalDigits(extractDigits(text));
+        this.value = formatLocalPart(digits);
+        const pos = caretAfterDigitCount(this.value, digits.length);
+        requestAnimationFrame(() => this.setSelectionRange(pos, pos));
+      });
+    }
+
+    function setCookie(name, value, days) {
+      const exp = new Date();
+      exp.setTime(exp.getTime() + days * 86400000);
+      document.cookie = name + '=' + encodeURIComponent(value) + ';expires=' + exp.toUTCString() + ';path=/';
+    }
+    function getCookie(name) {
+      const m = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return m ? decodeURIComponent(m[2]) : null;
+    }
+    function getStoredData() {
+      const raw = getCookie(COOKIE_NAME);
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch { return null; }
+    }
+    function saveData(firstName, lastName, email, phone) {
+      setCookie(COOKIE_NAME, JSON.stringify({ firstName, lastName, email, phone, submitted: true }), COOKIE_DAYS);
+    }
+
+    function showModal(title, text) {
+      const overlay = document.getElementById('modalOverlay');
+      document.getElementById('modalTitle').textContent = title;
+      document.querySelector('.modal-text').textContent = text;
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function showSubmittedState(data) {
+      const nameEl  = document.getElementById('fullName');
+      const emailEl = document.getElementById('email');
+      const phoneEl = document.getElementById('phone');
+      const submitBtn = document.getElementById('submitBtn');
+      const changeBtn = document.getElementById('changeBtn');
+      if (nameEl)  { const ln = data.lastName && data.lastName !== '-' ? data.lastName : ''; nameEl.value = [data.firstName, ln].filter(Boolean).join(' ').trim(); nameEl.readOnly = true; }
+      if (emailEl) { emailEl.value = data.email || ''; emailEl.readOnly = true; }
+      if (phoneEl) { phoneEl.value = formatLocalPart(digitsFromAnyPhoneString(data.phone || '')); phoneEl.readOnly = true; }
+      if (submitBtn) submitBtn.style.display = 'none';
+      if (changeBtn) changeBtn.style.display = 'block';
+    }
+    function showEditState() {
+      document.querySelectorAll('#applicationForm input').forEach(i => i.readOnly = false);
+      document.getElementById('submitBtn').style.display = 'block';
+      document.getElementById('changeBtn').style.display = 'none';
+    }
+
+    async function submitToApi(firstName, lastName, email, phone) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ first_name: firstName, last_name: lastName, email, phone, country: 'CA' })
+      });
+      let result = {};
+      try { result = await res.json(); } catch {}
+      if (!res.ok) throw new Error(result.message || result.error || 'Request failed');
+      const isOk = result.success === 'true' || result.success === true;
+      if (!isOk) throw new Error(result.message || result.error || 'Invalid response from server');
+      return result;
+    }
+
+    function init() {
+      const form      = document.getElementById('applicationForm');
+      if (!form) return;
+      const submitBtn = document.getElementById('submitBtn');
+      const changeBtn = document.getElementById('changeBtn');
+      const modalOverlay = document.getElementById('modalOverlay');
+      const modalClose   = document.getElementById('modalCloseBtn');
+
+      initPhoneMask();
+
+      const stored = getStoredData();
+      if (stored && stored.submitted) showSubmittedState(stored);
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const { firstName, lastName } = splitFullName(document.getElementById('fullName').value.trim());
+        const lastNameOut = (lastName && lastName.trim()) || '-';
+        const email = document.getElementById('email').value.trim();
+        const phone = getPhoneDigitsForSubmit(document.getElementById('phone'));
+        if (!firstName) { showModal('Error', 'Please enter your name.'); return; }
+        if (!phone)     { showModal('Error', 'Please enter a complete 10-digit Canadian phone number.'); return; }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        try {
+          await submitToApi(firstName, lastNameOut, email, phone);
+          if (typeof fbq === 'function') fbq('track', 'Lead');
+          saveData(firstName, lastNameOut, email, phone);
+          showSubmittedState({ firstName, lastName: lastNameOut, email, phone });
+          showModal('Success', 'Application submitted successfully. Thank you!');
+        } catch (err) {
+          showModal('Error', err.message || 'Failed to submit. Please try again.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit';
+        }
+      });
+
+      if (changeBtn) changeBtn.addEventListener('click', showEditState);
+      if (modalClose) modalClose.addEventListener('click', closeModal);
+      if (modalOverlay) modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalOverlay?.classList.contains('is-open')) closeModal(); });
+    }
+
+    init();
+  })();
+</script>
+</body>
+</html>
